@@ -155,9 +155,10 @@
   // ── Mapa
   const oscuro = matchMedia("(prefers-color-scheme: dark)").matches;
   const mapa = L.map("mapa", { zoomControl: true, worldCopyJump: true });
-  L.tileLayer(`https://{s}.basemaps.cartocdn.com/${oscuro ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`, {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    subdomains: "abcd", maxZoom: 19
+  // Teselas estándar de OpenStreetMap: no requieren clave. El tono se suaviza por CSS (.teselas).
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>',
+    maxZoom: 19, className: "teselas"
   }).addTo(mapa);
 
   // Ruta a nivel ciudad, en el orden del viaje

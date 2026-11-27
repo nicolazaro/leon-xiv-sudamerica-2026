@@ -238,6 +238,11 @@ body::before {
 
 /* ── Leaflet */
 .leaflet-container { font-family: var(--sans); background: var(--papel); }
+/* Mapa base apagado para que se lean los puntos del recorrido */
+.teselas { filter: grayscale(1) contrast(.85) brightness(1.06); }
+@media (prefers-color-scheme: dark) {
+  .teselas { filter: grayscale(1) invert(1) contrast(.82) brightness(.9); }
+}
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--superficie); color: var(--tinta); }
 .leaflet-popup-content { margin: .8rem 1rem; font-size: .95rem; line-height: 1.35; }
 .leaflet-popup-content strong { font-family: var(--serif); font-size: 1.05rem; display: block; margin-bottom: .2rem; }
